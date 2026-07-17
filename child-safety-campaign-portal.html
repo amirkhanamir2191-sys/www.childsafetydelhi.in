@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child Safety Campaign — Directorate of Education, GNCT of Delhi</title>
+<meta name="description" content="Official Child Safety Campaign portal of the Directorate of Education, GNCT of Delhi — POCSO Act 2012 implementation, child protection measures, reporting, training and helplines for Delhi schools.">
+<!--
+  CHILD SAFETY CAMPAIGN — सुरक्षित बचपन, सशक्त भविष्य
+  Directorate of Education, GNCT of Delhi
+  ---------------------------------------------------------------------------
+  Content sources (all traceable; nothing invented):
+    C1 = Circular F.No.DE.40(20)(180)/EVGB/Pt.1/2026/814-822 · 19.06.2026
+         (POCSO Act 2012 & Rules 2020) + Annexure I (29-point Student Safety
+         Checklist) + Annexure II (Standard Operating Procedures)
+    C2 = Circular F.DE.40(20)(180)/EVGB/Pt.1/2026/858-66 · 06.07.2026
+         (Child Safety Measures in Schools)
+    C3 = Circular F.DE.40(20)(251)/EVGB/2026/867-75 · 06.07.2026
+         (School-level training by Master Trainers)
+
+  Single self-contained file. HTML5 + CSS3 + vanilla JS. No frameworks.
+  Works offline (fonts degrade gracefully to system serif/sans if offline).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   1 · TOKENS  (palette taken from the campaign banner)
+   ========================================================================= */
+:root{
+  --navy:#0F2E5E; --navy-600:#173e78; --navy-400:#2b5ba0;
+  --saffron:#F28C28; --saffron-600:#d9761a; --saffron-100:#fdeede;
+  --gold:#C89B3C; --gold-100:#f4ecd6;
+  --green:#2E6B3A; --green-100:#e4efe5;
+  --cream:#F9F6EF; --cream-2:#F3EEE2;
+  --ink:#22303f; --muted:#5d6b7a; --line:#e6ded0;
+  --white:#ffffff;
+  --page:#F9F6EF; --surface:#ffffff; --surface-2:#fbf9f3;
+  --text:#22303f; --heading:#0F2E5E;
+  --shadow:0 1px 2px rgba(15,46,94,.05), 0 10px 30px rgba(15,46,94,.08);
+  --shadow-lg:0 4px 8px rgba(15,46,94,.08), 0 24px 60px rgba(15,46,94,.16);
+  --radius:16px; --radius-sm:10px;
+  --display:'Cinzel','Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --maxw:1280px;
+}
+[data-theme="dark"]{
+  --navy:#7ea6de; --navy-600:#6f9ad8; --navy-400:#5b86c4;
+  --saffron:#f6a04e; --saffron-600:#f6a04e; --saffron-100:#3a2a15;
+  --gold:#d9b45c; --gold-100:#332a13;
+  --green:#6bbf7a; --green-100:#16281a;
+  --cream:#0c1626; --cream-2:#0a1320; --line:#26364b;
+  --page:#0a1320; --surface:#101c30; --surface-2:#0d1728;
+  --text:#dfe7f1; --heading:#cfe0f7; --ink:#dfe7f1; --muted:#9fb0c6;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.45), 0 24px 60px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--page);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(15,46,94,.045) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+[data-theme="dark"] body{background-image:radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px)}
+h1,h2,h3,h4{color:var(--heading);line-height:1.25;margin:0 0 .5em;font-weight:700}
+h1{font-family:var(--display);letter-spacing:.01em}
+h2{font-family:var(--display);font-size:1.5rem;letter-spacing:.01em}
+h3{font-family:var(--sans);font-size:1.12rem;font-weight:700}
+h4{font-family:var(--sans);font-size:.98rem;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--navy-600);text-decoration:none}
+a:hover{text-decoration:underline}
+ul,ol{margin:0 0 1em;padding-left:1.25em}
+li{margin:.35em 0}
+code{background:var(--cream-2);padding:1px 5px;border-radius:5px;font-size:.85em}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Ornaments -------------------------------------------------------------- */
+.flourish{display:block;margin:10px auto;width:200px;max-width:60%}
+.flourish path,.flourish line{stroke:var(--gold);fill:none;stroke-width:1.4}
+.flourish circle{fill:var(--gold)}
+.brush{position:fixed;z-index:0;pointer-events:none;opacity:.5}
+.brush.tl{top:-60px;left:-80px;width:340px;color:var(--saffron)}
+.brush.tr{top:-70px;right:-70px;width:320px;color:var(--green)}
+[data-theme="dark"] .brush{opacity:.18}
+@media(max-width:900px){.brush{display:none}}
+
+/* =========================================================================
+   2 · TOP BAR
+   ========================================================================= */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;
+  background:linear-gradient(90deg,var(--saffron),var(--gold),var(--green));transition:width .1s linear}
+header.top{position:sticky;top:0;z-index:70;background:var(--surface);
+  border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(15,46,94,.04)}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 0}
+.emblem{width:42px;height:42px;flex:none}
+.brand{min-width:0;line-height:1.15}
+.brand .t{font-family:var(--display);font-weight:700;color:var(--heading);font-size:1.04rem;letter-spacing:.02em}
+.brand .s{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron-600);font-weight:600}
+.tb-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.searchbar{position:relative;width:280px;max-width:38vw}
+.searchbar input{width:100%;padding:9px 12px 9px 36px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text);font:inherit;font-size:.9rem}
+.searchbar svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+#results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);
+  max-height:64vh;overflow:auto;display:none;z-index:90}
+#results.on{display:block}
+#results .r{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:11px 14px;cursor:pointer;font:inherit}
+#results .r:last-child{border-bottom:0}
+#results .r:hover,#results .r:focus{background:var(--saffron-100)}
+#results .rc{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--saffron-600);font-weight:700}
+#results .rt{font-weight:700;font-size:.92rem;color:var(--heading)}
+#results .rs{font-size:.83rem;color:var(--muted);margin-top:2px}
+#results .empty{padding:16px;color:var(--muted);font-size:.9rem}
+mark{background:var(--gold-100);color:inherit;padding:0 2px;border-radius:3px}
+.tbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--heading);font:inherit;font-size:.85rem;
+  font-weight:600;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--saffron);color:var(--saffron-600)}
+.tbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9}
+.tbtn.icon-only{width:38px;padding:0;justify-content:center}
+.tbtn.home svg{stroke:currentColor}
+@media(max-width:1080px){.tbtn .lbl{display:none}.tbtn{padding:0;width:38px;justify-content:center}}
+@media(max-width:720px){.searchbar{order:5;width:100%;max-width:none}.topbar{flex-wrap:wrap}}
+
+/* =========================================================================
+   3 · HOME
+   ========================================================================= */
+main{position:relative;z-index:1}
+.view{display:none}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.home-hero{text-align:center;padding:52px 0 6px;position:relative}
+.home-hero .eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron-600);font-weight:700}
+.home-hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);color:var(--heading);margin:12px 0 4px;letter-spacing:.03em;text-transform:uppercase}
+.home-hero .sub{font-family:var(--display);font-size:1.05rem;color:var(--gold);letter-spacing:.06em;font-weight:600}
+.hindi{font-family:var(--serif);font-size:clamp(1.4rem,3.6vw,2.15rem);color:var(--navy-600);font-weight:700;margin:16px 0 2px}
+.sanskrit{font-size:.98rem;color:var(--muted);letter-spacing:.02em}
+.tri-rule{height:5px;width:150px;margin:20px auto 6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--saffron) 0 33%,#fff 33% 66%,var(--green) 66% 100%);
+  box-shadow:0 0 0 1px var(--line)}
+.home-hero .init{margin-top:14px;color:var(--muted);font-size:.92rem}
+
+.medallions{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:34px 0 10px}
+.medallions .m:nth-child(1){grid-column:1}
+.med{grid-column:span 1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 18px;text-align:center;cursor:pointer;color:inherit;font:inherit;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;animation:rise .5s ease both;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s}
+.med:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--saffron)}
+.med .ring{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%, var(--cream) 0, var(--surface-2) 70%);
+  border:2px solid var(--gold);box-shadow:inset 0 0 0 4px var(--surface), 0 6px 16px rgba(15,46,94,.12);
+  transition:transform .18s ease}
+.med:hover .ring{transform:scale(1.06)}
+.med .ring svg{width:36px;height:36px;stroke:var(--navy);fill:none;stroke-width:1.6}
+.med .num{position:absolute;top:12px;left:14px;font-family:var(--display);font-size:.82rem;color:var(--gold);font-weight:700}
+.med h3{font-family:var(--display);font-size:1.02rem;color:var(--heading);margin:0 0 4px;letter-spacing:.01em}
+.med p{font-size:.8rem;color:var(--muted);margin:0}
+.med::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%, var(--saffron-100), transparent 60%);opacity:0;transition:opacity .2s}
+.med:hover::after{opacity:.7}
+.med .ripple{position:absolute;border-radius:50%;background:rgba(242,140,40,.35);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+.med > *{position:relative;z-index:1}
+
+.skyline{width:100%;margin-top:26px;color:var(--navy);opacity:.10;display:block}
+[data-theme="dark"] .skyline{opacity:.16;color:var(--navy-400)}
+
+@media(max-width:1000px){.medallions{grid-template-columns:repeat(3,1fr)}.medallions .m:nth-child(1){grid-column:auto}}
+@media(max-width:640px){.medallions{grid-template-columns:repeat(2,1fr);gap:16px}.med .ring{width:64px;height:64px}.med .ring svg{width:28px;height:28px}}
+
+/* =========================================================================
+   4 · CONTENT PAGE LAYOUT (left nav · main · right actions)
+   ========================================================================= */
+.page-shell{padding:22px 0 70px}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.breadcrumb button{background:none;border:0;color:var(--navy-600);font:inherit;font-size:.82rem;cursor:pointer;padding:0}
+.breadcrumb button:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:238px minmax(0,1fr) 250px;gap:26px;align-items:start}
+aside.rail{position:sticky;top:118px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+aside.rail .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--saffron-600);font-weight:700;margin-bottom:10px}
+#secnav a{display:block;padding:7px 10px;border-radius:8px;font-size:.86rem;color:var(--muted);border-left:3px solid transparent}
+#secnav a:hover{background:var(--saffron-100);text-decoration:none;color:var(--saffron-600)}
+#secnav a.active{background:var(--saffron-100);border-left-color:var(--saffron);color:var(--saffron-600);font-weight:600}
+.rail .mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.rail .mini button{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;
+  font:inherit;font-size:.76rem;font-weight:600;color:var(--navy-600);cursor:pointer}
+.rail .mini button:hover{border-color:var(--saffron)}
+
+.qa{position:sticky;top:118px;display:flex;flex-direction:column;gap:14px}
+.qa-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.qa-card .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--saffron-600);font-weight:700;margin-bottom:10px}
+.qa-btn{display:flex;align-items:center;gap:9px;width:100%;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:9px;padding:9px 11px;font:inherit;font-size:.85rem;font-weight:600;color:var(--heading);cursor:pointer;margin-bottom:8px}
+.qa-btn:last-child{margin-bottom:0}
+.qa-btn:hover{border-color:var(--saffron);color:var(--saffron-600)}
+.qa-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;flex:none}
+.emo{border-left:4px solid var(--saffron)}
+.emo .row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line)}
+.emo .row:last-child{border-bottom:0}
+.emo .k{font-size:.82rem;color:var(--muted)}
+.emo .v{font-family:var(--display);font-weight:700;color:var(--green);font-size:1.05rem}
+
+@media(max-width:1160px){.layout{grid-template-columns:220px minmax(0,1fr)}.qa{position:static;grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;margin-top:8px}.qa-card{flex:1;min-width:200px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside.rail{position:static;order:2}.qa{order:3}}
+
+/* Page head -------------------------------------------------------------- */
+.page-head{background:linear-gradient(135deg,var(--navy) 0%, var(--navy-600) 100%);color:#fff;
+  border-radius:var(--radius);padding:28px 30px;margin-bottom:22px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.page-head::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,var(--saffron),transparent 65%);opacity:.35}
+.page-head .kick{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#f0c88a;font-weight:700;position:relative}
+.page-head h1{color:#fff;margin:8px 0 8px;font-size:clamp(1.6rem,3.4vw,2.3rem);position:relative}
+.page-head p{color:#d9e4f2;max-width:74ch;margin:0;position:relative}
+.page-head .g-rule{height:3px;width:80px;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:2px;margin:14px 0 0;position:relative}
+
+/* Components ------------------------------------------------------------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.panel>summary{display:flex;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;font-weight:700;color:var(--heading);list-style:none}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary:hover{background:var(--saffron-100)}
+.panel>summary .cv{margin-left:auto;transition:transform .2s;flex:none}
+.panel>summary .cv svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2.4}
+.panel[open]>summary .cv{transform:rotate(180deg)}
+.panel .pb{padding:2px 18px 18px;border-top:1px solid var(--line);padding-top:16px}
+.panel .pb>*:last-child{margin-bottom:0}
+.badge-new{background:var(--green-100);color:var(--green);border:1px solid var(--green);font-size:.64rem;font-weight:800;
+  padding:2px 7px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase}
+.src{font-size:.68rem;font-weight:700;color:var(--muted);background:var(--cream-2);border:1px solid var(--line);
+  padding:2px 7px;border-radius:5px;white-space:nowrap}
+
+.callout{border-radius:var(--radius-sm);padding:13px 15px;margin:0 0 14px;border-left:4px solid;font-size:.93rem}
+.callout .bt{font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:3px}
+.callout p:last-child{margin-bottom:0}
+.callout.info{background:var(--saffron-100);border-color:var(--saffron)}
+.callout.info .bt{color:var(--saffron-600)}
+.callout.best{background:var(--green-100);border-color:var(--green)}
+.callout.best .bt{color:var(--green)}
+.callout.note{background:var(--gold-100);border-color:var(--gold)}
+.callout.note .bt{color:var(--gold)}
+.callout.warn{background:#fdeceb;border-color:#c0392b}
+.callout.warn .bt{color:#c0392b}
+[data-theme="dark"] .callout.warn{background:#2c1614}
+
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dd .col{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.dd .col h4{margin:0;padding:10px 14px;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em}
+.dd .do h4{background:var(--green-100);color:var(--green)}
+.dd .dont h4{background:#fdeceb;color:#c0392b}
+[data-theme="dark"] .dd .dont h4{background:#2c1614}
+.dd ul{margin:0;padding:12px 14px 14px 30px;font-size:.92rem}
+@media(max-width:640px){.dd{grid-template-columns:1fr}}
+
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 46px;border-left:2px solid var(--line);margin:0 0 0 14px}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:-15px;top:-2px;width:28px;height:28px;border-radius:50%;
+  background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:800;font-family:var(--sans)}
+.steps li .st{font-weight:700;display:block;color:var(--heading)}
+.steps li .sd{font-size:.92rem;color:var(--muted)}
+
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{position:relative;padding:0 0 20px 30px;border-left:2px solid var(--gold)}
+.timeline li:last-child{border-left-color:transparent}
+.timeline li::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--saffron);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--gold)}
+.timeline .dt{font-family:var(--display);font-weight:700;color:var(--navy-600);font-size:.9rem}
+.timeline .tt{font-weight:700;color:var(--heading)}
+.timeline .td{font-size:.9rem;color:var(--muted)}
+
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-bottom:14px}
+.flow .fn{flex:1 1 150px;min-width:140px;background:var(--saffron-100);border:1px solid var(--saffron);border-radius:var(--radius-sm);padding:12px;font-size:.86rem}
+.flow .fn b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--saffron-600)}
+.flow .fn.alert{background:#fdeceb;border-color:#c0392b}
+.flow .fn.alert b{color:#c0392b}
+[data-theme="dark"] .flow .fn.alert{background:#2c1614}
+.flow .ar{display:grid;place-items:center;color:var(--gold);font-weight:800;flex:none}
+
+.tbl-wrap{overflow-x:auto;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+tbody tr:nth-child(even){background:var(--surface-2)}
+
+.faq{border-bottom:1px solid var(--line)}
+.faq:last-child{border-bottom:0}
+.faq button{width:100%;background:none;border:0;font:inherit;font-weight:600;text-align:left;padding:12px 0;cursor:pointer;color:var(--heading);display:flex;gap:10px}
+.faq button .q{color:var(--saffron-600);font-weight:800;font-family:var(--display);flex:none}
+.faq .a{display:none;padding:0 0 14px 26px;font-size:.93rem;color:var(--muted)}
+.faq.open .a{display:block}
+
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel button{background:var(--saffron-100);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+  font:inherit;font-size:.83rem;font-weight:600;color:var(--saffron-600);cursor:pointer}
+.rel button:hover{border-color:var(--saffron)}
+
+/* Checklist -------------------------------------------------------------- */
+.cl-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.meter{flex:1;min-width:200px;background:var(--cream-2);border-radius:999px;height:12px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--green));transition:width .25s}
+.meter-lbl{font-size:.84rem;font-weight:700;color:var(--muted)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:9px 15px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--navy-600)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--navy-600)}
+.btn.ghost:hover{background:var(--saffron-100)}
+.cl-group>h4{background:var(--navy);color:#fff;padding:9px 14px;border-radius:var(--radius-sm);font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.06em;margin:18px 0 10px}
+.cl-item{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.cl-item .num{flex:none;width:26px;height:26px;border-radius:6px;background:var(--cream-2);display:grid;place-items:center;font-size:.76rem;font-weight:800;color:var(--navy-600)}
+.cl-item .txt{flex:1;font-size:.92rem}
+.cl-item .lnk{background:none;border:0;padding:0;font:inherit;font-size:.74rem;font-weight:700;color:var(--saffron-600);cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.cl-item .lnk:hover{text-decoration:underline}
+.tri{display:flex;gap:4px;flex:none}
+.tri button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:7px;padding:5px 10px;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer;min-width:44px}
+.tri button[aria-pressed="true"][data-v="yes"]{background:var(--green);border-color:var(--green);color:#fff}
+.tri button[aria-pressed="true"][data-v="no"]{background:#c0392b;border-color:#c0392b;color:#fff}
+.tri button[aria-pressed="true"][data-v="na"]{background:var(--muted);border-color:var(--muted);color:#fff}
+.cl-item textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:7px;padding:6px 8px;font:inherit;font-size:.85rem;background:var(--surface-2);color:var(--text);resize:vertical;min-height:34px;display:none}
+.cl-item.flagged textarea{display:block}
+.flash{animation:flash 1.5s ease}
+@keyframes flash{0%,100%{background:transparent}20%{background:var(--gold-100)}}
+
+.helps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:6px}
+.help{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--saffron);border-radius:var(--radius-sm);padding:14px}
+.help .l{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.help .n{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--green)}
+@media(max-width:560px){.helps{grid-template-columns:1fr}}
+
+.dl{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);margin-bottom:12px}
+.dl .di{width:44px;height:44px;flex:none;border-radius:10px;background:var(--saffron-100);display:grid;place-items:center}
+.dl .di svg{width:22px;height:22px;stroke:var(--saffron-600);fill:none;stroke-width:1.7}
+.dl .dd2{flex:1;min-width:0}
+.dl h4{margin:0 0 2px}
+.dl p{margin:0;font-size:.82rem;color:var(--muted)}
+
+/* Back to top ------------------------------------------------------------ */
+#top{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;
+  background:var(--navy);color:#fff;border:0;cursor:pointer;box-shadow:var(--shadow-lg);display:none;place-items:center}
+#top.on{display:grid}
+#top svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4}
+
+footer.site{border-top:3px solid var(--gold);background:var(--surface);margin-top:10px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px;padding:30px 0}
+footer .fh{font-family:var(--display);color:var(--heading);font-size:1.05rem;margin-bottom:4px}
+footer .fs{font-size:.86rem;color:var(--muted)}
+footer a{color:var(--navy-600)}
+footer .cols h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--saffron-600);margin-bottom:8px}
+footer .cols button{display:block;background:none;border:0;padding:3px 0;font:inherit;font-size:.86rem;color:var(--navy-600);cursor:pointer;text-align:left}
+footer .cols button:hover{text-decoration:underline}
+.foot-bar{border-top:1px solid var(--line);padding:14px 0;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+
+/* Print ------------------------------------------------------------------ */
+@media print{
+  header.top,nav#tabs,aside.rail,.qa,#top,#progress,.breadcrumb,.rel,.brush,.skyline,.cl-head,.no-print,footer .foot-bar{display:none !important}
+  body{background:#fff;color:#000;font-size:11pt;background-image:none}
+  .view{display:block !important}
+  .panel .pb{display:block !important}
+  .panel>summary .cv{display:none}
+  details:not([open])>*:not(summary){display:block !important}
+  .faq .a{display:block !important}
+  .layout{display:block}
+  .page-head{background:#fff;color:#000;border:2px solid #000}
+  .page-head h1,.page-head p,.page-head .kick{color:#000}
+  .panel,.med,.qa-card{box-shadow:none;break-inside:avoid;border:1px solid #999}
+  a{color:#000}
+  th{background:#eee;color:#000}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- corner brush arcs (echo the banner) -->
+<svg class="brush tl" viewBox="0 0 300 200" fill="none" aria-hidden="true"><path d="M-10 120C40 40 150 20 300 30 170 60 90 110 60 190 30 170 5 150 -10 120Z" fill="currentColor"/></svg>
+<svg class="brush tr" viewBox="0 0 300 200" fill="none" aria-hidden="true"><path d="M310 130C250 50 150 30 10 50 150 70 230 120 260 200 285 180 305 160 310 130Z" fill="currentColor"/></svg>
+
+<a href="#main" class="sr-only">Skip to content</a>
+
+<header class="top">
+  <div class="wrap topbar">
+    <!-- Ashoka emblem, stylised line form -->
+    <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="20" r="9" fill="none" stroke="var(--navy)" stroke-width="1.6"/>
+      <g stroke="var(--navy)" stroke-width="1.2">
+        <line x1="24" y1="11" x2="24" y2="29"/><line x1="15" y1="20" x2="33" y2="20"/>
+        <line x1="17.6" y1="13.6" x2="30.4" y2="26.4"/><line x1="30.4" y1="13.6" x2="17.6" y2="26.4"/>
+        <line x1="20" y1="11.9" x2="28" y2="28.1"/><line x1="28" y1="11.9" x2="20" y2="28.1"/>
+        <line x1="15.9" y1="16" x2="32.1" y2="24"/><line x1="32.1" y1="16" x2="15.9" y2="24"/>
+      </g>
+      <circle cx="24" cy="20" r="2.2" fill="var(--saffron)"/>
+      <path d="M14 32h20l-2 6H16z" fill="var(--saffron)"/>
+      <text x="24" y="45" text-anchor="middle" font-size="4.4" fill="var(--navy)" font-family="serif">सत्यमेव जयते</text>
+    </svg>
+    <div class="brand">
+      <div class="s">Directorate of Education · GNCT of Delhi</div>
+      <div class="t">Child Safety Campaign</div>
+    </div>
+    <div class="tb-tools">
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search the campaign…  ( / )" autocomplete="off" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="results">
+        <div id="results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <button class="tbtn home" data-go="home" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="lbl">Home</span></button>
+      <button class="tbtn" id="printBtn" title="Print this page"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="lbl">Print</span></button>
+      <button class="tbtn" id="dlBtn" title="Download the circulars"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg><span class="lbl">Download</span></button>
+      <button class="tbtn icon-only" id="themeBtn" title="Dark mode" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" id="themeIcon"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+    </div>
+  </div>
+  <nav id="tabs" aria-label="Primary" style="display:none"></nav>
+</header>
+
+<main id="main"><div class="wrap"><div id="views"></div></div></main>
+
+<button id="top" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="fh">सुरक्षित बचपन, सशक्त भविष्य</div>
+        <div class="fs">Child Safety Campaign — an initiative of the Directorate of Education, Government of NCT of Delhi, for the implementation of the POCSO Act, 2012 and Rules, 2020 across all Government, Government-Aided and Private Unaided Recognized Schools.</div>
+      </div>
+      <div class="cols">
+        <h4>Quick links</h4>
+        <button data-go="reporting">Reporting mechanism</button>
+        <button data-go="resources">Helplines &amp; resources</button>
+        <button data-go="guidelines">Circulars &amp; checklist</button>
+      </div>
+      <div class="cols">
+        <h4>Contact</h4>
+        <div class="fs">Educational Vocational Guidance Bureau,<br>Vidya Samiksha Kendra, Boulevard Road, Delhi 110054<br><a href="mailto:evgcbureau@gmail.com">evgcbureau@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© Government of NCT of Delhi · Directorate of Education</span>
+      <span>Sources: Circulars 814-822 (19.06.2026), 858-66 &amp; 867-75 (06.07.2026) · Last updated 17.07.2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   ICONS
+   ========================================================================= */
+const svg = p => '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const IC = {
+  intro:'<path d="M4 5h7a3 3 0 013 3v11H7a3 3 0 00-3-3z"/><path d="M20 5h-7a3 3 0 00-3 3v11h6a3 3 0 013-3z" transform="translate(-3 0)" opacity="0"/><path d="M12 8a3 3 0 013-3h5v11a3 3 0 00-3 3h-2"/>',
+  circular:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6"/>',
+  shield:'<path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6l7-3z"/><path d="M9.2 12l2 2 3.6-3.8"/>',
+  roles:'<circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3.5 19a4.5 4.5 0 019 0"/><path d="M11.5 19a4.5 4.5 0 019 0"/>',
+  report:'<path d="M4 5h10l6 4-6 4H4z"/><path d="M4 5v15"/>',
+  train:'<path d="M12 4l9 4-9 4-9-4 9-4z"/><path d="M6.5 10v4c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6v-4"/><path d="M21 8v5"/>',
+  phone:'<path d="M6.5 3.5l3 .6 1 3.4-2 1.6a12 12 0 005.3 5.3l1.6-2 3.4 1 .6 3a2 2 0 01-2 2.1A16 16 0 014.4 5.5a2 2 0 012.1-2z"/>',
+  down:'<path d="M12 3v12"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/>',
+  doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>',
+  print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+  top:'<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
+  cv:'<path d="M6 9l6 6 6-6"/>'
+};
+
+/* =========================================================================
+   DATA  — campaign IA (7 domains). All items traceable to C1 / C2 / C3.
+   ========================================================================= */
+const DOMAINS = [
+/* ---------------------------------------------------------------- 1 INTRO */
+{
+  id:'introduction', icon:IC.intro, title:'Introduction',
+  blurb:'What the campaign is, why it exists, and the law behind it.',
+  kicker:'The campaign', head:'Introduction',
+  lead:'सुरक्षित बचपन, सशक्त भविष्य — a safe childhood for an empowered future. The Child Safety Campaign puts the safety, security, dignity and well-being of every child at the centre of school life across Delhi.',
+  sections:[
+    {t:'About the campaign', src:'C1', open:true, html:`
+      <p>The Directorate of Education, GNCT of Delhi, launched the Child Safety Campaign to institutionalise comprehensive child safety measures in schools. Its guiding line is <strong>सुरक्षित बचपन, सशक्त भविष्य · बालरक्षणम् राष्ट्रवर्धनम्</strong> — protecting the child, and through that, strengthening the nation.</p>
+      <p>The campaign reiterates the Directorate’s unwavering commitment to ensuring the safety, security, dignity and well-being of every child within school premises, and applies in letter and spirit to all schools under its jurisdiction.</p>
+      <div class="callout info"><span class="bt">Why now</span><p>The campaign follows recent, deeply concerning incidents of child safety violations reported in schools across Delhi, which underscored the need for strengthened child protection mechanisms, heightened vigilance and strict adherence to statutory obligations under the POCSO Act, 2012.</p></div>`},
+    {t:'What the campaign sets out to do', src:'C1', html:`
+      <p>The circular seeks to establish a robust, accountable and responsive system for the:</p>
+      <ul>
+        <li><strong>Prevention</strong> of child safety concerns,</li>
+        <li><strong>Identification</strong> of abuse and indicators of distress,</li>
+        <li><strong>Reporting</strong> of incidents to the authorities, and</li>
+        <li><strong>Redressal</strong> — support, follow-up and continuity of education for the child,</li>
+      </ul>
+      <p>in strict compliance with the POCSO Act, 2012 and related child protection guidelines.</p>`},
+    {t:'The legal framework', src:'C1 · C3', html:`
+      <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:38%">Instrument</th><th>Role in the campaign</th></tr></thead>
+      <tbody>
+        <tr><td><strong>POCSO Act, 2012</strong> &amp; <strong>POCSO Rules, 2020</strong></td><td>The core statute for protection of children from sexual offences. Sections 19 &amp; 21 (mandatory reporting), Section 23 (confidentiality).</td></tr>
+        <tr><td><strong>Juvenile Justice (Care &amp; Protection of Children) Act, 2015</strong></td><td>Coordination with the Child Welfare Committee (CWC); lawful options where a child is found pregnant.</td></tr>
+        <tr><td><strong>Medical Termination of Pregnancy Act, 1971</strong></td><td>Lawful options to be explained where a child victim is found pregnant.</td></tr>
+        <tr><td><strong>DCPCR guidelines</strong></td><td>Basis for constituting the Child Protection Committee, police verification and the reporting protocol.</td></tr>
+        <tr><td><strong>NCPCR Manual</strong> &amp; MoE <strong>School Safety Guidelines</strong></td><td>Training areas prescribed for all school staff.</td></tr>
+      </tbody></table></div>`},
+    {t:'Who it applies to', src:'C1', html:`
+      <p>The campaign applies to <strong>all Government, Government-Aided and Private Unaided Recognized Schools</strong> under the Directorate of Education. Every Head of School is required to accord the highest priority to child safety and to implement the prescribed measures.</p>
+      <div class="callout note"><span class="bt">Note on Circular 858-66</span><p>The operative direction in C2 addresses “all Heads of Government Schools”, while its endorsement marks it to all Government, Aided and Private Unaided Recognized Schools for compliance. Schools should confirm the intended scope with their DDE where in doubt.</p></div>`},
+    {t:'How the campaign was rolled out', src:'C1 · C2 · C3', html:`
+      <ul class="timeline">
+        <li><span class="dt">07.11.2017</span><span class="tt">First school-safety framework</span><span class="td">Circular F.1(678)/CTB/School Safety/2017/901 — the earlier framework the campaign builds on.</span></li>
+        <li><span class="dt">16.02.2024</span><span class="tt">Framework reinforced</span><span class="td">Circular DE.23(399)/Sch.Br./2024/119.</span></li>
+        <li><span class="dt">19.06.2026</span><span class="tt">Implementation of the POCSO Act &amp; Rules</span><span class="td">Circular 814-822 — the master circular, with the 29-point Student Safety Checklist and the SOP. Compliance report due to the DDE within 15 days.</span></li>
+        <li><span class="dt">29.06.2026</span><span class="tt">Teacher training programme ordered</span><span class="td">SCERT circular 3391-3401 on the Child Safety Awareness Training Programme.</span></li>
+        <li><span class="dt">1–2 July 2026</span><span class="tt">Master Trainers trained</span><span class="td">Programme by the Education Department, Delhi Police and SCERT. One EVGC + one teacher per school designated as Master Trainer.</span></li>
+        <li><span class="dt">06.07.2026</span><span class="tt">Two follow-up circulars</span><span class="td">858-66 (Child Safety Measures) and 867-75 (school-level training by Master Trainers, compliance due 15.07.2026).</span></li>
+        <li><span class="dt">July 2026 onwards</span><span class="tt">Joint inspections begin</span><span class="td">DoE–Police teams verify implementation on the ground.</span></li>
+      </ul>`}
+  ],
+  related:['guidelines','protection','resources']
+},
+/* ------------------------------------------------------- 2 CIRCULARS */
+{
+  id:'guidelines', icon:IC.circular, title:'Circulars & Guidelines',
+  blurb:'The three circulars, the 29-point checklist and what schools must submit.',
+  kicker:'The instructions', head:'Circulars & Guidelines',
+  lead:'Three circulars drive the campaign. This section sets out what each requires, the interactive 29-point Student Safety Checklist, and the two submissions schools owe the District.',
+  sections:[
+    {t:'The three circulars at a glance', src:'C1 · C2 · C3', open:true, html:`
+      <div class="tbl-wrap"><table>
+      <thead><tr><th>Ref.</th><th>File number &amp; date</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C1</strong></td><td>F.No.DE.40(20)(180)/EVGB/Pt.1/2026/814-822 · 19.06.2026</td><td>Master circular: implementation of the POCSO Act 2012 &amp; Rules 2020. Twelve sections, the Student Safety Checklist (Annexure I) and the SOP (Annexure II).</td></tr>
+        <tr><td><strong>C2</strong></td><td>F.DE.40(20)(180)/EVGB/Pt.1/2026/858-66 · 06.07.2026</td><td>Child Safety Measures: restriction of unauthorised access, supervision of visitors and workers, personal responsibility of the Head of School, special SMC meeting.</td></tr>
+        <tr><td><strong>C3</strong></td><td>F.DE.40(20)(251)/EVGB/2026/867-75 · 06.07.2026</td><td>School-level training by Master Trainers on four prescribed areas, plus the training compliance formats.</td></tr>
+      </tbody></table></div>
+      <div class="callout note"><span class="bt">Earlier circulars referenced</span><p>C1 builds on F.1(678)/CTB/School Safety/2017/901 (07.11.2017) and DE.23(399)/Sch.Br./2024/119 (16.02.2024). These predecessor circulars are cited but not reproduced in the campaign material.</p></div>`},
+    {t:'What has to be submitted, and to whom', src:'C1 · C3', html:`
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Submission</th><th>Contents</th><th>Goes to</th><th>Date stated</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Compliance Report on child protection mechanisms</strong><br><span class="src">C1</span></td><td>Duly certified Compliance Report + completed Student Safety Checklist (Annexure I) + self-certification by the Head of School.</td><td>Deputy Director of Education (District)</td><td>Within <strong>15 days of issuance</strong> of the circular dated 19.06.2026.</td></tr>
+          <tr><td><strong>Training compliance</strong><br><span class="src">C3</span></td><td>Compliance Format — School to District (Annexure I to C3), reporting the Master Trainer’s school-level training.</td><td>Concerned District office</td><td>By <strong>15th July 2026</strong>. Non-compliance viewed seriously.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout info"><span class="bt">Two separate returns</span><p>These are not the same submission. The first is the checklist and certification under C1; the second is the training compliance format under C3. Both are sent to the District.</p></div>
+      <div class="callout note"><span class="bt">Inspections</span><p>Joint DoE–Police inspection teams verify physical safety arrangements, the POCSO checklist and the SOPs on the ground. Inspections commence from <strong>July 2026 onwards</strong>, and the Master Trainer’s school-level training must be completed <em>before</em> physical compliance inspections begin.</p></div>`},
+    {t:'Student Safety Checklist — 29 points (interactive)', src:'Annexure I to C1', open:true, html:`
+      <div class="cl-head no-print">
+        <span class="meter-lbl" id="clCount">0 of 29 answered</span>
+        <span class="meter"><i id="clBar"></i></span>
+        <button class="btn" id="clPrint">Print / save checklist</button>
+        <button class="btn ghost" id="clReset">Clear all</button>
+      </div>
+      <div class="callout note no-print"><span class="bt">About the N/A option</span><p>The official Annexure I offers only <em>Yes / No</em>. <strong>N/A</strong> is provided here as a working aid (e.g. for schools that run no transport); on the printed submission, explain the position in the Remarks column.</p></div>
+      <div class="callout warn no-print"><span class="bt">Nothing is saved</span><p>Answers live in this browser tab only. Print or save to PDF before closing.</p></div>
+      <div id="clHost"></div>`},
+    {t:'Certification by the Head of School', src:'Annexure I to C1', html:`
+      <p><em>Applicable to Government, Government-Aided and Private Unaided Recognized Schools.</em></p>
+      <p>I, ______________ (Name), serving as the Head of ______________ (School Name and ID), do hereby solemnly certify that:</p>
+      <ol>
+        <li>The above checklist has been personally and thoroughly reviewed by me.</li>
+        <li>All provisions marked as complied with have been physically verified on the school premises.</li>
+        <li>The information furnished herein is true, complete and accurate to the best of my knowledge and understanding.</li>
+      </ol>
+      <div class="callout warn"><span class="bt">Warning</span><p>Any false, misleading or incomplete information renders the Head of School liable for appropriate disciplinary and/or legal action under the applicable rules and laws.</p></div>
+      <p style="margin-top:12px">Date: ______  ·  Place: ______<br><br>Signature of the Head of School (with School Seal)</p>
+      <div class="callout info"><span class="bt">Printed on the checklist</span><p>The checklist does not substitute or override the statutory obligations under the POCSO Act &amp; Rules, the JJ Act, DCPCR Guidelines or related regulations. Its objective is solely to support and augment compliance within these frameworks.</p></div>`},
+    {t:'Training compliance formats', src:'Annexures I & II to C3', html:`
+      <h4>Annexure I — Compliance Format (School to District)</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>District</th><th>Zone</th><th>School</th><th>School ID</th><th>Name of EVGC / Master Trainer</th><th>Date of Training</th><th>No. of Teachers Trained</th><th>No. of Non-Teaching Staff Trained</th></tr></thead>
+        <tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table></div>
+      <h4>Annexure II — Compliance Format (District to EVGB)</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>District</th><th>No. of Schools</th><th>No. of Teachers Trained</th><th>No. of Non-Teaching Staff Trained (administrative staff, sanitation workers, security guards, aayas)</th></tr></thead>
+        <tbody><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></tbody>
+      </table></div>
+      <div class="callout info"><span class="bt">Also referenced</span><p>A QR code / Google Drive link for additional resources is printed on C3, and a Child Safety Month weekly schedule is shared separately by EVGB. Use the copies circulated by EVGB.</p></div>`}
+  ],
+  related:['introduction','protection','training']
+},
+/* ----------------------------------------------------- 3 PROTECTION */
+{
+  id:'protection', icon:IC.shield, title:'Child Protection Measures',
+  blurb:'Premises, CCTV, complaint box, access control, transport, staff and cyber safety.',
+  kicker:'The measures', head:'Child Protection Measures',
+  lead:'The concrete safeguards every school must put in place — the physical environment, transport, the people it employs, and the digital space around the child. A zero-tolerance policy runs through all of them.',
+  sections:[
+    {t:'School safety measures', src:'C1 §3', open:true, html:`
+      <ul>
+        <li>Well-lit corridors, stairwells and common areas — <strong>no dead-end hallways or staircase hideaways</strong>.</li>
+        <li>Separate, well-maintained bathrooms for boys, girls, transgender students and CWSN.</li>
+        <li>Functional visitor management systems and restricted access to unauthorised persons.</li>
+        <li>Adequate supervision in corridors, staircases, playgrounds, isolated areas and washroom access zones.</li>
+        <li>Child helpline numbers and complaint mechanisms displayed prominently at visible locations.</li>
+        <li>All staff — including outsiders coming into contact with children — made aware of the POCSO Act 2012 and its procedures for prevention, reporting and response.</li>
+      </ul>
+      <div class="callout warn"><span class="bt">Zero tolerance</span><p>Establish a zero-tolerance policy against child (sexual) abuse, bullying, ragging, discrimination and harassment. Conduct periodic child safety audits of infrastructure and vulnerable areas.</p></div>`},
+    {t:'CCTV and footage preservation', src:'C1 §3(1) · Annexure I-22', html:`
+      <ul>
+        <li>CCTV cameras installed and functional at appropriate locations within the premises.</li>
+        <li>Footage preserved for a <strong>minimum of 30 days following a reported incident or disclosure</strong>, and made available to investigating agencies on demand.</li>
+        <li>Footage accessible for review.</li>
+      </ul>
+      <div class="callout note"><span class="bt">Read the two clauses together</span><p>C1 §3(1) frames 30 days as running <em>after a reported incident</em>; checklist item 22 states preservation for a minimum of 30 days generally. The safe reading — and the one an inspection team is likely to apply — is a rolling 30-day archive at all times, extended well beyond 30 days once an incident is reported.</p></div>`},
+    {t:'Confidential complaint / suggestion box', src:'C1 §3(5) · Annexure I-3,4,5', html:`
+      <ul>
+        <li>Installed in a prominent, accessible location — <strong>away from the Head of School’s office, staff rooms and CCTV cameras</strong>.</li>
+        <li>Opened periodically by designated school authorities.</li>
+        <li>Clear, written timelines and protocols exist for opening, reviewing contents, taking action and recording outcomes in a <strong>dedicated register</strong>.</li>
+        <li>Students are informed about the box and where it is placed.</li>
+      </ul>`},
+    {t:'Visitor management & restriction of access', src:'C1 §3 · C2 §1 · Annexure I-23', isNew:true, html:`
+      <ul class="steps">
+        <li><span class="st">Prior written permission of the Head of School</span><span class="sd">No unauthorised person may enter for <em>any</em> purpose — including maintenance, repairs, construction or any other work — without proper verification and prior written permission of the Head of School.</span></li>
+        <li><span class="st">Gate control</span><span class="sd">All school gates are manned by security personnel.</span></li>
+        <li><span class="st">Register and pass</span><span class="sd">Visitors are registered and issued a pass before entering; the Visitor Management Protocol is followed meticulously at all times.</span></li>
+        <li><span class="st">Handover of a child</span><span class="sd">A phone call to the parent or guardian is made before any child leaves the school with a visitor other than a parent.</span></li>
+      </ul>`},
+    {t:'Supervision of visitors, contractors & workers', src:'C2 §2', isNew:true, html:`
+      <p>All visitors, contractual staff, maintenance personnel and other persons entering the premises shall remain under appropriate supervision.</p>
+      <div class="callout warn"><span class="bt">Warning</span><p><strong>Under no circumstances</strong> shall they be permitted unrestricted access to students or to student activity areas.</p></div>
+      <div class="callout best"><span class="bt">Best practice</span><p>Schedule construction, repair and maintenance work outside student hours where possible, and name a staff escort for each contractor party.</p></div>`},
+    {t:'School transport safety', src:'C1 §4 · Annexure I-25,26', html:`
+      <h4>Vehicle standards</h4>
+      <ul>
+        <li>Painted <strong>Golden Yellow</strong>, school name on both sides; driver details, Transport Manager contact and police / helpline numbers displayed inside and out, <strong>in English and Hindi</strong>.</li>
+        <li>Functional <strong>GPS</strong>; two ISI-marked <strong>5 kg fire extinguishers</strong> (one near the driver’s cabin, one near the emergency exit); horizontal window grills or mesh wire.</li>
+        <li><strong>No curtains, films, tinted glass</strong> or any material obstructing visibility — activities inside must be clearly visible from outside.</li>
+      </ul>
+      <h4>People</h4>
+      <ul>
+        <li>A designated <strong>Transport Manager</strong> oversees transport safety and compliance.</li>
+        <li>Drivers hold a commercial licence <strong>issued at least five years prior</strong>, with <strong>no traffic and no criminal record</strong>.</li>
+        <li>A <strong>female guard / attendant</strong> remains present until the last child is dropped home, regardless of the child’s gender — including on outstation excursions.</li>
+      </ul>
+      <h4>Trips &amp; outstation travel</h4>
+      <ul>
+        <li>Written parental consent obtained in advance; at least one female teacher accompanies every outing.</li>
+        <li>For outstation travel, safety precautions and helpline numbers communicated to all students at least <strong>three days prior</strong>.</li>
+      </ul>`},
+    {t:'Staff recruitment & verification', src:'C1 §5 · Annexure I-6,7', html:`
+      <ul class="steps">
+        <li><span class="st">Mandatory signed affidavit</span><span class="sd">From all employees, on absence of involvement in offences against children or any sexual / violent offences.</span></li>
+        <li><span class="st">Background &amp; credential verification before appointment</span><span class="sd">Conducted before the person is appointed.</span></li>
+        <li><span class="st">Police verification of every category</span><span class="sd">All teaching, non-teaching and contractual staff — including security personnel, bus attendants and housekeeping staff (per DCPCR guidelines).</span></li>
+        <li><span class="st">Child protection obligations in employment terms</span><span class="sd">Including for outsiders and instructors placed in authority over children.</span></li>
+        <li><span class="st">POCSO briefing for new recruits, acknowledged in writing</span><span class="sd">Provisions of the Act and the committees’ roles shared with all new recruits; acknowledgement recorded in writing.</span></li>
+      </ul>
+      <div class="callout warn"><span class="bt">Adverse record — act immediately</span><p>If a criminal record relating to offences against children, sexual offences or violent crimes is detected, the person <strong>must be immediately removed from active duty pending an enquiry</strong>, as per the procedure established by law.</p></div>`},
+    {t:'Code of conduct', src:'C1 §6', html:`
+      <ol>
+        <li>Maintain professional boundaries with students.</li>
+        <li>Avoid inappropriate communication or conduct.</li>
+        <li>Avoid isolated one-to-one interactions.</li>
+        <li>Follow ethical practices in physical and digital interactions.</li>
+        <li>Do not conduct themselves in any manner that is humiliating, insulting, threatening or emotionally intimidating towards students.</li>
+        <li>Always promote respectful and child-friendly communication.</li>
+      </ol>`},
+    {t:'Digital & cyber safety', src:'C1 §11 · Annexure I-28', html:`
+      <ol>
+        <li>Ensure safe use of social media by students and staff.</li>
+        <li>Prohibit sharing of student photographs / videos without proper authorisation.</li>
+        <li>Monitor and report cyberbullying, <strong>sextortion</strong> and <strong>online grooming</strong>; establish reporting mechanisms for cyberbullying and online exploitation.</li>
+        <li>Preserve digital evidence wherever required.</li>
+        <li>Educate students on safe internet practices.</li>
+      </ol>
+      <div class="callout warn"><span class="bt">Staff–student communication</span><p>Staff must <strong>not</strong> communicate with students through personal social media or unofficial channels. <strong>All emails to students are copied to parents.</strong></p></div>`},
+    {t:'Confidentiality', src:'C1 §10', html:`
+      <p>All schools comply with <strong>Section 23 of the POCSO Act</strong> and ensure:</p>
+      <ol>
+        <li>Non-disclosure of the identity of the child.</li>
+        <li>Confidential handling of records — breach incurs legal liability.</li>
+        <li>No disclosure through social media, websites, newsletters or other public platforms.</li>
+      </ol>`}
+  ],
+  dos:[
+    'Keep a visitor register, issue passes, and hold the Head of School’s written permission for every contractor or worker.',
+    'Walk the campus hunting for blind spots — the audit is about spaces, not paperwork.',
+    'Complete police verification of every staff category before appointment.',
+    'Preserve CCTV, chats and screenshots before any content is blocked or deleted.'
+  ],
+  donts:[
+    'Do not let maintenance or construction workers move through the school unescorted.',
+    'Do not place the complaint box outside the HoS office, in staff rooms, or under a camera.',
+    'Do not fit curtains, films or tinted glass on any school vehicle.',
+    'Do not let staff contact students on personal or unofficial channels.'
+  ],
+  faqs:[
+    {q:'Does a plumber for an emergency repair need prior written permission?',a:'Yes. C2 §1 admits no exception by purpose — entry for maintenance, repairs, construction “or any other work” requires verification and prior written permission of the Head of School.'},
+    {q:'How long must CCTV footage be kept?',a:'At minimum 30 days following a reported incident or disclosure, available to investigating agencies on demand. Maintain a rolling 30-day archive as routine (checklist item 22).'},
+    {q:'Our school runs no buses. Do the transport rules apply?',a:'The vehicle standards do not, but the excursion rules do: written consent, a female teacher on every outing, a female attendant on any outstation excursion, and the three-day briefing. Record the position in the Remarks column.'}
+  ],
+  related:['responsibilities','reporting','guidelines']
+},
+/* -------------------------------------------------- 4 RESPONSIBILITIES */
+{
+  id:'responsibilities', icon:IC.roles, title:'Roles & Responsibilities',
+  blurb:'The CPC, the Head of School, the SMC, Master Trainers and the DDEs.',
+  kicker:'Who does what', head:'Roles & Responsibilities',
+  lead:'Child safety is an institutional duty. The circulars place it on a named committee, make the Head of School personally answerable, and route verification through the District and joint inspection teams.',
+  sections:[
+    {t:'Child Protection Committee — composition', src:'C1 §1', open:true, html:`
+      <p>Every school constitutes a Child Protection Committee (CPC) as per DCPCR guidelines.</p>
+      <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:60px">S.No.</th><th>Member</th><th style="width:180px">Designation</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Head of School</td><td>Chairperson</td></tr>
+        <tr><td>2</td><td>Nodal Teacher</td><td>Vice-Chairperson</td></tr>
+        <tr><td>3</td><td>Two SMC / PTA / Parent members</td><td>Members</td></tr>
+        <tr><td>4</td><td>EVGC / Counsellor / Senior Teacher</td><td>Member</td></tr>
+        <tr><td>5</td><td>Social Worker / Child Rights Expert</td><td>Member</td></tr>
+        <tr><td>6</td><td>One Student Representative <em>(preventive &amp; awareness only; not case-specific deliberations)</em></td><td>Member</td></tr>
+      </tbody></table></div>
+      <div class="callout info"><span class="bt">Standing rules</span><p>At least one member shall be female. The Committee meets quarterly, and minutes are recorded and preserved for inspection.</p></div>`},
+    {t:'Functions of the Committee', src:'C1 §2', html:`
+      <ol>
+        <li>Promote awareness regarding child protection and POCSO provisions.</li>
+        <li>Monitor implementation and submit compliance reports to the concerned DDEs.</li>
+        <li>Facilitate reporting and referral of complaints and coordinate support services.</li>
+        <li>Review complaints relating to bullying, harassment, cyber abuse, peer victimisation and child safety concerns — quarterly.</li>
+        <li>Maintain confidential records and conduct periodic review meetings.</li>
+      </ol>`},
+    {t:'Personal responsibility of the Head of School', src:'C2 §3', isNew:true, html:`
+      <p>The Head of School is <strong>personally responsible</strong> for ensuring strict implementation of all child safety measures and security protocols on the premises.</p>
+      <div class="callout warn"><span class="bt">Warning</span><p>Any lapse compromising student safety shall be viewed seriously, and appropriate action initiated against the concerned officials as per applicable rules.</p></div>`},
+    {t:'Special SMC meeting on child safety', src:'C2 §4', isNew:true, html:`
+      <ul class="steps">
+        <li><span class="st">Convene a Special SMC Meeting at the earliest</span><span class="sd">Called specifically for child safety and security.</span></li>
+        <li><span class="st">Review the physical infrastructure</span><span class="sd">Through a child-safety lens: isolated areas, blind spots, access points, washrooms, staircases.</span></li>
+        <li><span class="st">Identify gaps and vulnerabilities</span><span class="sd">Record them; this feeds the periodic safety audit.</span></li>
+        <li><span class="st">Recommend and act</span><span class="sd">The SMC recommends corrective measures; the Head of School ensures all deficiencies are addressed on priority.</span></li>
+      </ul>`},
+    {t:'Master Trainers', src:'C3', isNew:true, html:`
+      <p>One EVGC and one teacher from every school attended the Child Safety Awareness Training Programme (1–2 July 2026, by the Education Department, Delhi Police and SCERT) and are designated <strong>Master Trainers</strong> for the school. They conduct school-level training for all staff and run Child Safety Month awareness activities. See <em>Training &amp; Awareness</em>.</p>`},
+    {t:'Monitoring, DDEs & the inspection team', src:'C1 §12 · C1 closing', html:`
+      <ol>
+        <li>The CPC meets at least once every quarter.</li>
+        <li>Annual training is conducted for all teaching and non-teaching staff.</li>
+        <li>DDEs conduct periodic inspections to verify compliance and collect the checklists and compliance certificates.</li>
+        <li>Schools maintain records of meetings, trainings, complaints and actions taken.</li>
+      </ol>
+      <div class="callout note"><span class="bt">Joint inspections</span><p>A dedicated team of DoE officers and local Police officials conducts joint on-ground inspections to verify actual implementation and compliance with the checklist and SOPs, commencing July 2026 onwards.</p></div>`},
+    {t:'Responsibility matrix', src:'C1 · C2 · C3', html:`
+      <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:26%">Who</th><th>Responsibility</th><th style="width:110px">Source</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Head of School</strong></td><td>Chairs the CPC; personally responsible for implementation; signs the checklist and self-certification; grants written entry permission.</td><td><span class="src">C1 §1 · C2 §3</span></td></tr>
+        <tr><td><strong>Nodal Teacher</strong></td><td>Vice-Chairperson of the CPC.</td><td><span class="src">C1 §1</span></td></tr>
+        <tr><td><strong>EVGC / Counsellor</strong></td><td>CPC member; counselling link; often the Master Trainer.</td><td><span class="src">C1 §1 · C3</span></td></tr>
+        <tr><td><strong>Social Worker / Child Rights Expert</strong></td><td>Independent external member of the CPC.</td><td><span class="src">Annexure I-1</span></td></tr>
+        <tr><td><strong>Master Trainer</strong></td><td>Trains all staff on the four areas; keeps attendance records; runs Child Safety Month activities.</td><td><span class="src">C3</span></td></tr>
+        <tr><td><strong>SMC</strong></td><td>Convenes a special meeting; identifies safety gaps; recommends corrective measures.</td><td><span class="src">C2 §4</span></td></tr>
+        <tr><td><strong>DDE (District)</strong></td><td>Receives reports and checklists; conducts periodic inspections.</td><td><span class="src">C1 §12</span></td></tr>
+      </tbody></table></div>`}
+  ],
+  faqs:[
+    {q:'How many people sit on the CPC?',a:'Six member categories, but row 3 provides for two parent members — seven persons in practice. At least one must be female. No quorum is prescribed.'},
+    {q:'Can the student representative attend a discussion about a specific complaint?',a:'No. The student representative is a member for preventive and awareness activities only, and is expressly excluded from case-specific deliberations.'},
+    {q:'Who is our Master Trainer?',a:'The one EVGC and one teacher from your school who attended the 1–2 July 2026 programme organised by the Education Department, Delhi Police and SCERT.'}
+  ],
+  related:['protection','training','reporting']
+},
+/* ------------------------------------------------------- 5 REPORTING */
+{
+  id:'reporting', icon:IC.report, title:'Reporting & Complaint Mechanism',
+  blurb:'Sections 19 & 21, the SOP from disclosure to follow-up, and victim support.',
+  kicker:'When something happens', head:'Reporting & Complaint Mechanism',
+  lead:'This is where a mistake is a criminal offence. Reporting to the Police or SJPU is immediate and unconditional — not deferred for an internal enquiry, and not waived because parents are reluctant.',
+  sections:[
+    {t:'The reporting chain', src:'C1 §8 · Annexure II', open:true, html:`
+      <div class="flow">
+        <div class="fn"><b>Step 1</b>Disclosure received — heard calmly, in a safe and private space</div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="fn alert"><b>Step 2 — immediate</b>Report to local Police / SJPU. No internal enquiry first.</div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="fn"><b>Step 3</b>Head of School informs the Child Protection Committee immediately</div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="fn"><b>Step 4</b>Immediate safety; no contact with the alleged offender</div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="fn"><b>Step 5</b>Counselling, medical aid, parents informed (unless they are the suspect)</div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="fn"><b>Step 6</b>Coordinate with CWC, DCPU &amp; Police; document; follow up</div>
+      </div>
+      <div class="callout warn"><span class="bt">Sections 19 &amp; 21 of the POCSO Act</span><p><strong>1.</strong> Any information about a known or suspected offence is reported <strong>immediately</strong> to the Police / SJPU.<br><strong>2.</strong> Reporting shall <strong>not be delayed</strong> on account of any internal inquiry.<br><strong>3.</strong> Under <strong>Section 21(2)</strong>, failure to report by the Head or Person In-Charge of an institution attracts <strong>imprisonment of up to one year along with a fine</strong>.</p></div>`},
+    {t:'Reporting procedure on receipt of a complaint', src:'C1 §8', html:`
+      <ol>
+        <li>Report immediately to the local Police / SJPU as mandated under the POCSO Act, 2012.</li>
+        <li>The School Head / Principal immediately informs the Child Protection Committee.</li>
+        <li>Any in-house enquiry shall <strong>not delay</strong> mandatory reporting to the authorities.</li>
+        <li>In case parents are reluctant, <strong>the school is still legally bound to report</strong>.</li>
+        <li>If reported by a child, the language must be simple; if recorded in a language not understood by the child, it is translated into one the child understands (Section 19).</li>
+        <li>Maintain incident records — date and time, action taken, reporting details. The final decision is communicated to parents / representatives <strong>in writing</strong>. Confidentiality is maintained at all times.</li>
+      </ol>`},
+    {t:'SOP — receiving the disclosure', src:'Annexure II-A,B', html:`
+      <h4>A · Receipt of complaint / disclosure</h4>
+      <ol>
+        <li>Receive the complaint calmly and sensitively.</li>
+        <li>Ensure the child is heard in a safe and private environment.</li>
+        <li>Reassure the child; avoid blaming, threatening or judgmental language.</li>
+        <li>Allow the child to speak in their own words without interruption.</li>
+        <li>Avoid leading, suggestive or investigative questions.</li>
+        <li>Avoid repeated questioning or forcing the child to narrate details multiple times.</li>
+        <li>Record the basic facts disclosed accurately.</li>
+        <li>Maintain strict confidentiality regarding the identity and details of the child.</li>
+      </ol>
+      <h4>B · Immediate safety &amp; protection</h4>
+      <ol>
+        <li>Ensure immediate physical and emotional safety of the child.</li>
+        <li>Remove the child from any unsafe environment if required.</li>
+        <li>Ensure the child is not left alone in distress.</li>
+        <li>Prevent any contact between the child and the alleged offender within the institution.</li>
+        <li>Ensure no intimidation, retaliation or victimisation of the child occurs.</li>
+      </ol>
+      <div class="callout warn"><span class="bt">You are not the investigator</span><p>The school’s job is to receive, protect, report and support. Investigation belongs to the Police / SJPU. Leading and repeated questioning can damage both the child and the case.</p></div>`},
+    {t:'SOP — mandatory reporting & support', src:'Annexure II-C,D', html:`
+      <h4>C · Mandatory reporting under the POCSO Act</h4>
+      <ol>
+        <li>Report immediately to the local Police or SJPU.</li>
+        <li>Ensure reporting is done immediately after receiving the information.</li>
+        <li>Inform the Head of School or competent authority immediately.</li>
+        <li>Maintain written documentation of reporting details.</li>
+        <li>Cooperate fully with law enforcement during the investigation.</li>
+      </ol>
+      <h4>D · Support to the child &amp; parents / guardians</h4>
+      <ol>
+        <li>Arrange counselling support for the child.</li>
+        <li>Inform parents / guardians sensitively and immediately — <strong>except where a parent or guardian is the alleged offender or suspect</strong>. Then escalate directly to the CWC and Police <strong>without parental notification</strong>.</li>
+        <li>Guide parents / guardians on available legal and counselling support.</li>
+        <li>In a medical emergency or physical injury, medical aid is sought <strong>concurrently</strong> with reporting — no delay in treatment.</li>
+        <li>Ensure the child continues to receive educational support without discrimination.</li>
+      </ol>`},
+    {t:'Support to child victims', src:'C1 §9 · Annexure II-I', html:`
+      <ol>
+        <li>Arrange counselling / psychological support (with specialist referral where required) and inform parents / guardians — unless they are suspected of abuse.</li>
+        <li>Facilitate medical assistance. If the child is found pregnant, inform them and their parent / guardian / support person of lawful options under the <strong>MTP Act, 1971</strong> and the <strong>JJ Act, 2015</strong>.</li>
+        <li>Ensure the child is not exposed to the accused.</li>
+        <li>Coordinate with the CWC, DCPU and Police.</li>
+        <li>Ensure continuity of education without stigma or discrimination.</li>
+        <li>Facilitate safe participation in school activities during the pendency of proceedings.</li>
+      </ol>
+      <h4>Institutional follow-up (SOP I)</h4>
+      <ul>
+        <li>Periodic follow-up on the child’s safety and well-being.</li>
+        <li>Review institutional safety protocols and identify gaps.</li>
+        <li>Conduct awareness and sensitisation programmes.</li>
+        <li>Ensure compliance with child protection policies and the code of conduct.</li>
+        <li>Strengthen reporting and counselling mechanisms.</li>
+      </ul>`},
+    {t:'Records, confidentiality & coordination', src:'C1 §10 · Annexure II-E,F,G,H', html:`
+      <h4>Documentation (SOP E)</h4>
+      <ol>
+        <li>Record the date, time and mode of receipt of the complaint.</li>
+        <li>Maintain confidential case records in secure custody.</li>
+        <li>Preserve evidence — written complaints, screenshots, emails, messages, and other physical or digital records.</li>
+        <li>Restrict access to records to authorised personnel only.</li>
+        <li>Maintain a chronology of all actions taken.</li>
+      </ol>
+      <h4>Cyber safety &amp; digital evidence (SOP H)</h4>
+      <ol>
+        <li>Preserve digital evidence including relevant CCTV footage (minimum 30 days after a reported incident), chats, screenshots, emails and social media content.</li>
+        <li>Report cyber-related offences immediately to the Police or Cyber Crime Cell.</li>
+        <li>Counsel the child on safe online practices; prevent further exploitation or contact.</li>
+      </ol>
+      <h4>Coordination (SOP G)</h4>
+      <ul>
+        <li>Coordinate with the CWC wherever required, and the DCPU if support is required.</li>
+        <li>Provide required assistance to investigating authorities; attend meetings or proceedings as directed.</li>
+      </ul>`}
+  ],
+  dos:[
+    'Report to the Police / SJPU immediately — before any internal enquiry.',
+    'Seek medical aid concurrently with reporting where there is injury or emergency.',
+    'Escalate directly to CWC and Police, without notifying parents, where a parent is the suspect.',
+    'Keep a written chronology in secure custody, accessible only to authorised personnel.'
+  ],
+  donts:[
+    'Do not delay reporting for an internal enquiry, or because parents object.',
+    'Do not ask the child leading or investigative questions, or make them repeat the account.',
+    'Do not allow any contact between the child and the alleged offender.',
+    'Do not disclose the child’s identity — on social media, the website or a newsletter.'
+  ],
+  faqs:[
+    {q:'The parents have asked us not to report. Can we hold off?',a:'No. The school is still legally bound to report. Failure to report by the Head or Person In-Charge attracts imprisonment of up to one year with fine under Section 21(2).'},
+    {q:'Should we finish our internal enquiry before informing the police?',a:'No. Reporting shall not be delayed on account of any internal inquiry.'},
+    {q:'The suspect is the child’s father. Do we inform the family?',a:'No. Where a parent or guardian is the alleged offender, escalate directly to the CWC and Police without parental notification.'},
+    {q:'A cyber offence — same route?',a:'Report immediately to the Police or Cyber Crime Cell, and preserve the digital evidence before blocking or deleting anything.'}
+  ],
+  related:['protection','responsibilities','resources']
+},
+/* -------------------------------------------------------- 6 TRAINING */
+{
+  id:'training', icon:IC.train, title:'Training & Awareness',
+  blurb:'What students, teachers and parents are taught; the indicators of distress; Master Trainers.',
+  kicker:'Building capacity', head:'Training & Awareness',
+  lead:'C1 sets the curriculum; C3 sets the delivery. Master Trainers now carry the training into every school, for every member of staff — teaching, non-teaching and ancillary.',
+  sections:[
+    {t:'Master Trainer school-level training', src:'C3', open:true, isNew:true, html:`
+      <p>A Child Safety Awareness Training Programme was organised by the Education Department, Delhi Police and SCERT on <strong>1–2 July 2026</strong>. One EVGC and one teacher per school attended and were designated <strong>Master Trainers</strong>.</p>
+      <p>Master Trainers conduct a school-level training for <strong>all staff — teaching, non-teaching and ancillary</strong> — covering four areas:</p>
+      <ol>
+        <li>NCPCR Manual on Safety and Security of Children in Schools</li>
+        <li>School Safety and Security Guidelines (Ministry of Education)</li>
+        <li>POCSO Act, 2012</li>
+        <li>Cyber Safety</li>
+      </ol>
+      <div class="callout note"><span class="bt">Timing &amp; records</span><p>Conducted <strong>at the earliest, and in any case before physical compliance inspections begin</strong>. Attendance records maintained and kept ready for verification.</p></div>
+      <div class="callout info"><span class="bt">Child Safety Month</span><p>Master Trainers also conduct awareness activities as per the Child Safety Month weekly schedule shared separately by EVGB.</p></div>`},
+    {t:'Students — what must be taught', src:'C1 §7(A)', html:`
+      <ol>
+        <li>Age-appropriate modules on gender and sex education, and recognising predatory behaviour; report suspicious behaviour immediately.</li>
+        <li><strong>Body autonomy.</strong> “My body is mine.” Private parts are those covered by a swimsuit — chest, between the legs, bottom. No one may touch them without consent.</li>
+        <li><strong>Safe &amp; unsafe touch.</strong> Safe touch feels comfortable and is wanted. Unsafe touch makes you feel scared, confused or uncomfortable — and is <em>never the child’s fault</em>.</li>
+        <li><strong>The right to refuse.</strong> Children can refuse any touch that feels wrong, even from a known adult. Teach: <strong>‘No, Go, Tell.’</strong></li>
+        <li><strong>Secrets.</strong> A secret that makes you feel bad should always be told to a trusted adult.</li>
+        <li><strong>Three trusted adults.</strong> Identify at least three; keep telling until someone takes action.</li>
+        <li><strong>Online safety.</strong> Never share personal information, photographs or location online. Tell a trusted adult at once if someone online makes you uncomfortable.</li>
+        <li>Programmes on bullying, peer pressure, emotional well-being and mental health; ensure older students are not harassing younger children.</li>
+      </ol>
+      <div class="callout info"><span class="bt">Frequency</span><p>Students are made aware of body autonomy, the right to say ‘No’, safe/unsafe touch and how to report — <strong>at least once per quarter</strong> (Annexure I-13).</p></div>`},
+    {t:'Teachers & staff — what must be covered', src:'C1 §7(B)', html:`
+      <ol>
+        <li>Provisions of the POCSO Act 2012, the JJ Act 2015 and allied child protection laws.</li>
+        <li>Identification of warning signs.</li>
+        <li>Mandatory reporting obligations.</li>
+        <li>Child-sensitive and trauma-informed response mechanisms.</li>
+      </ol>
+      <div class="callout warn"><span class="bt">State this in every session</span><p>All staff must know the mandatory reporting obligation under Section 21 — pertinently highlighting that <strong>failure to report is a punishable offence</strong> (Annexure I-10).</p></div>`},
+    {t:'Parents — what must be covered', src:'C1 §7(C) · Annexure I-16', html:`
+      <ol>
+        <li>Awareness of child protection policies, child laws and reporting mechanisms.</li>
+        <li>Identification of signs of abuse.</li>
+        <li>Supportive communication practices.</li>
+      </ol>`},
+    {t:'Ten indicators of distress', src:'C1 §7(D)', html:`
+      <p>School personnel remain alert to signs such as:</p>
+      <div class="tbl-wrap"><table><tbody>
+        <tr><td>1 · Sudden behavioural change</td><td>6 · Reluctance towards specific persons or locations</td></tr>
+        <tr><td>2 · Withdrawal or fearfulness</td><td>7 · Unexplained injuries</td></tr>
+        <tr><td>3 · Anxiety or depression</td><td>8 · Emotional distress</td></tr>
+        <tr><td>4 · Decline in academic performance</td><td>9 · Sudden social isolation or withdrawal from peers</td></tr>
+        <tr><td>5 · Absenteeism</td><td>10 · Persistent sadness, low self-esteem or emotional breakdowns</td></tr>
+      </tbody></table></div>
+      <div class="callout best"><span class="bt">An indicator is not a finding</span><p>It is a reason to observe, offer a safe space, and alert the EVGC / CPC. The reporting duty under Section 19 arises on information or apprehension of an offence.</p></div>`},
+    {t:'Awareness obligations in the checklist', src:'Annexure I-13 to 17', html:`
+      <ul>
+        <li><strong>13.</strong> Body autonomy, right to say ‘No’, safe/unsafe touch, how to report — at least once per quarter.</li>
+        <li><strong>14.</strong> Students know the helplines: Childline (1098), DCPCR (9311551393) and the local police station number.</li>
+        <li><strong>15.</strong> Programmes on substance abuse, peer respect, gender sensitivity, social responsibility, and the consequences of actions under the POCSO Act and JJ Act.</li>
+        <li><strong>16.</strong> Parents sensitised on policies, laws, signs of abuse and reporting mechanisms.</li>
+        <li><strong>17.</strong> A <strong>Prahari Club</strong>, or similar student-led platform, exists for students to discuss safety, protection and rights.</li>
+      </ul>
+      <div class="callout note"><span class="bt">Undefined term</span><p>“Prahari Club” is required by item 17 but not defined in the circulars. As item 17 permits “or similar student-led platform”, a named, minuted student safety forum satisfies it on its face until EVGB clarifies.</p></div>`}
+  ],
+  dos:[
+    'Hold the Master Trainer’s all-staff session before the inspection team arrives; keep the signed attendance sheet.',
+    'Include ancillary staff — sanitation workers, security guards, aayas — and count them separately in the format.',
+    'Run the student awareness module at least once every quarter, and minute it.'
+  ],
+  donts:[
+    'Do not restrict the school-level training to teachers only.',
+    'Do not teach children that some touch is a secret to keep — the rule is: a bad-feeling secret is always told.',
+    'Do not treat an indicator of distress as proof or a reason to interrogate a child.'
+  ],
+  faqs:[
+    {q:'Which staff must attend the school-level training?',a:'All staff — teaching, non-teaching and ancillary. The format asks separately for teachers trained and non-teaching staff trained (administrative staff, sanitation workers, security guards, aayas).'},
+    {q:'What are the four training areas?',a:'The NCPCR Manual on Safety and Security of Children in Schools; the MoE School Safety and Security Guidelines; the POCSO Act, 2012; and Cyber Safety.'},
+    {q:'By when is the training compliance due?',a:'The compliance format goes to the District office by 15 July 2026 (C3).'}
+  ],
+  related:['responsibilities','reporting','resources']
+},
+/* ------------------------------------------------------- 7 RESOURCES */
+{
+  id:'resources', icon:IC.phone, title:'Helplines & Resources',
+  blurb:'Emergency numbers, the original circulars, the glossary and referenced documents.',
+  kicker:'Help & downloads', head:'Helplines & Resources',
+  lead:'The numbers to call, the documents to download, and the terms explained. Display the helplines prominently in the school and on the buses.',
+  sections:[
+    {t:'Helplines', src:'C1 · Annexure I-14,24', open:true, html:`
+      <div class="helps">
+        <div class="help"><span class="l">Childline</span><span class="n">1098</span></div>
+        <div class="help"><span class="l">DCPCR Helpline</span><span class="n">9311551393</span></div>
+        <div class="help"><span class="l">National Emergency</span><span class="n">112</span></div>
+        <div class="help"><span class="l">Local police station</span><span class="n">____________</span></div>
+      </div>
+      <div class="callout info"><span class="bt">Display these</span><p>Child Safety Posters, the DCPCR helpline and Childline must be displayed prominently in the school <em>and on the school buses</em>. Students must be told the local police station number too.</p></div>`},
+    {t:'Download the circulars', src:'C1 · C2 · C3', html:`
+      <div class="dl"><span class="di">${svg(IC.doc)}</span><div class="dd2"><h4>C1 — POCSO Act 2012 &amp; Rules 2020 (with Annexures I &amp; II)</h4><p>814-822 · 19.06.2026</p></div><a class="btn" href="EVGB_ImplementationoftheProtectionofChildrenfromSexualOffencesPOCSOAct2012_dt_19062026_814_22.pdf" download>Open</a></div>
+      <div class="dl"><span class="di">${svg(IC.doc)}</span><div class="dd2"><h4>C2 — Child Safety Measures in Schools</h4><p>858-66 · 06.07.2026</p></div><a class="btn" href="child_safety_measures_in_schools.pdf" download>Open</a></div>
+      <div class="dl"><span class="di">${svg(IC.doc)}</span><div class="dd2"><h4>C3 — School-level training by Master Trainers</h4><p>867-75 · 06.07.2026 (with compliance formats)</p></div><a class="btn" href="conduct_of_school_level_training_on_child_safety_and_POCSO_Act_2012_by_Master_trainers.pdf" download>Open</a></div>
+      <div class="callout note"><span class="bt">Keep the files together</span><p>These links work when the three PDFs sit in the same folder as this page. Move the PDFs with the portal if you relocate it.</p></div>`},
+    {t:'Referenced but not included', src:'C1 · C3', html:`
+      <p>The circulars cite documents that are not part of the campaign material. Obtain these from EVGB / the Directorate:</p>
+      <ul>
+        <li>DCPCR guidelines (CPC constitution, police verification, reporting protocol).</li>
+        <li>NCPCR Manual on Safety and Security of Children in Schools.</li>
+        <li>Ministry of Education School Safety and Security Guidelines.</li>
+        <li>EVGB Child Safety Month weekly schedule.</li>
+        <li>Predecessor circulars: F.1(678)/CTB/School Safety/2017/901 (07.11.2017) and DE.23(399)/Sch.Br./2024/119 (16.02.2024).</li>
+        <li>The QR code / Google Drive resource link printed on C3.</li>
+      </ul>`},
+    {t:'Glossary', src:'C1 · C2 · C3', html:`
+      <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:22%">Term</th><th>Meaning in these circulars</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CPC</strong></td><td>Child Protection Committee — the school-level committee under C1 §1.</td></tr>
+        <tr><td><strong>CWC</strong></td><td>Child Welfare Committee — statutory body under the JJ Act; schools coordinate with it.</td></tr>
+        <tr><td><strong>CWSN</strong></td><td>Children With Special Needs — separate washrooms required.</td></tr>
+        <tr><td><strong>DCPCR</strong></td><td>Delhi Commission for Protection of Child Rights. Helpline 9311551393.</td></tr>
+        <tr><td><strong>DCPU</strong></td><td>District Child Protection Unit.</td></tr>
+        <tr><td><strong>DDE</strong></td><td>Deputy Director of Education (District) — receives reports; inspects.</td></tr>
+        <tr><td><strong>EVGB / EVGC</strong></td><td>Educational Vocational Guidance Bureau / Counsellor.</td></tr>
+        <tr><td><strong>HoS</strong></td><td>Head of School — CPC Chairperson; personally responsible.</td></tr>
+        <tr><td><strong>JJ Act, 2015</strong></td><td>Juvenile Justice (Care and Protection of Children) Act, 2015.</td></tr>
+        <tr><td><strong>Master Trainer</strong></td><td>One EVGC + one teacher per school trained on 1–2 July 2026 (C3).</td></tr>
+        <tr><td><strong>MTP Act, 1971</strong></td><td>Medical Termination of Pregnancy Act, 1971.</td></tr>
+        <tr><td><strong>NCPCR</strong></td><td>National Commission for Protection of Child Rights.</td></tr>
+        <tr><td><strong>POCSO</strong></td><td>Protection of Children from Sexual Offences Act 2012 &amp; Rules 2020.</td></tr>
+        <tr><td><strong>Prahari Club</strong></td><td>Student-led safety platform (Annexure I-17); not defined in the circulars.</td></tr>
+        <tr><td><strong>SCERT</strong></td><td>State Council of Educational Research and Training.</td></tr>
+        <tr><td><strong>SJPU</strong></td><td>Special Juvenile Police Unit — POCSO matters reported here immediately.</td></tr>
+        <tr><td><strong>SMC</strong></td><td>School Management Committee — special child-safety meeting (C2 §4).</td></tr>
+        <tr><td><strong>Sec. 19 / 21 / 23</strong></td><td>POCSO — reporting / punishment for failure to report / confidentiality.</td></tr>
+      </tbody></table></div>`}
+  ],
+  related:['reporting','guidelines','introduction']
+}
+];
+
+/* ---- 29-point checklist (Annexure I to C1) ---- */
+const CHECKLIST = [
+ {g:'A · Child Protection Committee & Complaint Box', items:[
+  [1,'A Child Protection Committee is constituted with representation of teachers, parents, student, one independent external member (Social Worker / Child Rights Expert) and at least one female member, in compliance with DCPCR guidelines.','responsibilities'],
+  [2,'The committee meets at least once every quarter and proceedings are documented and signed while maintaining confidentiality.','responsibilities'],
+  [3,'A complaint / suggestion box is installed in a prominent, accessible location — away from the HoS office, staff rooms and CCTV cameras.','protection'],
+  [4,'Clear, written timelines and protocols exist for opening the complaint box, reviewing contents, taking action, and recording outcomes in a dedicated register.','protection'],
+  [5,'Students are informed about the complaint box and where it is placed.','protection']]},
+ {g:'B · Staff Recruitment and Verification', items:[
+  [6,'Police verification has been completed for all teaching, non-teaching and contractual staff, including security personnel, bus attendants and housekeeping staff (as per DCPCR guidelines).','protection'],
+  [7,'Provisions of the POCSO Act, 2012 and roles and responsibilities of the Committees have been shared with all new recruits and their acknowledgement recorded in writing.','protection']]},
+ {g:'C · Staff Sensitization and Training', items:[
+  [8,'All teaching and non-teaching staff have been sensitized on the POCSO Act 2012, the JJ Act 2015 and allied child protection laws.','training'],
+  [9,'All staff are professionally trained to recognize signs of physical, sexual, emotional and cyber abuse in children.','training'],
+  [10,'All staff are aware of the mandatory reporting obligation under Section 21 — pertinently highlighting that failure to report is a punishable offence.','reporting'],
+  [11,'At least one training session per year has been conducted for staff and, where possible, in collaboration with the local police.','training'],
+  [12,'Records of all staff sensitization and training sessions are maintained, including dates, attendance and topics covered.','training']]},
+ {g:'D · Student and Parent Awareness', items:[
+  [13,'Students are regularly made aware of body autonomy, their right to say ‘No’, safe vs unsafe touch, and how to identify and report unsafe situations — at least once per quarter.','training'],
+  [14,'Students are made aware of helplines: Childline (1098), DCPCR helpline 9311551393, and the local police station number.','training'],
+  [15,'Age-appropriate awareness programs on substance abuse, peer respect, gender sensitivity, social responsibility, and consequences under the POCSO Act and JJ Act.','training'],
+  [16,'Parents and guardians are sensitized on child protection policies, child laws, signs of abuse, and reporting mechanisms.','training'],
+  [17,'A Prahari Club, or similar student-led platform, exists where students can discuss safety, protection and their rights.','training']]},
+ {g:'E · Reporting, Escalation and Response', items:[
+  [18,'A clearly defined and documented reporting protocol (including HoS, EVGC, police/SJPU, CWC and hospitals) is in place and communicated to all staff (refer DCPCR guidelines).','reporting'],
+  [19,'Counselling support is available to the child following a disclosure or incident, with specialist referral where required.','reporting'],
+  [20,'Confidentiality of the child’s identity and the details of any complaint or incident is strictly maintained.','reporting']]},
+ {g:'F · Physical Infrastructure and Safety', items:[
+  [21,'Separate, well-maintained bathrooms exist for boys, girls, CWSN and transgender students. Corridors and common areas are well-lit; no dead-end hallways or staircase hideaways.','protection'],
+  [22,'CCTV cameras are installed and functional at appropriate locations. Footage is preserved (minimum 30 days) and accessible for review.','protection'],
+  [23,'All school gates are manned by security personnel. Visitors are registered and issued a pass. A phone call to the parent/guardian is made before a child leaves with a visitor other than a parent.','protection'],
+  [24,'Child Safety Posters, the DCPCR Helpline 9311551393 and Childline (1098) are displayed prominently in the school and on the buses.','resources'],
+  [25,'At least one female guard/attendant is present on the bus until the last child is dropped home, regardless of the child’s gender.','protection'],
+  [26,'For trips and outdoor activities, written parental consent is obtained in advance; at least one female teacher accompanies all outings; for outstation travel, precautions and helplines communicated at least three days prior.','protection']]},
+ {g:'G · Counselling and Online Safety', items:[
+  [27,'Counselling support is available through an EVGC, visiting counsellor, or linkage with the District Counsellor-in-Charge; students are informed how to access it.','reporting'],
+  [28,'Internet safety protocols are established. Staff do not communicate with students through personal social media or unofficial channels. All emails to students are copied to parents.','protection'],
+  [29,'A periodic safety audit of the premises is conducted, with attention to vulnerable areas; findings and corrective actions are documented.','protection']]}
+];
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+const views=document.getElementById('views');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim();};
+const TITLE={home:'Home'};DOMAINS.forEach(d=>TITLE[d.id]=d.title);
+
+/* ---- home ---- */
+function homeView(){
+  const meds=DOMAINS.map((d,i)=>`
+    <button class="med m" data-go="${d.id}" style="animation-delay:${i*60}ms">
+      <span class="num">${String(i+1).padStart(2,'0')}</span>
+      <span class="ring">${svg(d.icon)}</span>
+      <h3>${esc(d.title)}</h3>
+      <p>${esc(d.blurb)}</p>
+    </button>`).join('');
+  const sky=`<svg class="skyline" viewBox="0 0 1200 90" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+    <rect x="0" y="80" width="1200" height="10"/>
+    <path d="M90 80V52a40 40 0 0180 0v28h-14V54a26 26 0 00-52 0v26z"/>
+    <rect x="150" y="34" width="8" height="18"/>
+    <path d="M320 80V44h60v36h-10V52h-40v28z"/><rect x="342" y="30" width="16" height="14" rx="2"/>
+    <path d="M520 80V40h140v40h-12V50h-116v30z"/><rect x="576" y="24" width="28" height="16"/><path d="M590 8l6 16h-12z"/>
+    <path d="M780 80l70-30v30z"/><path d="M852 80V38l60 42z" opacity=".85"/>
+    <path d="M1000 80V50h120v30h-12V60h-96v20z"/><rect x="1050" y="38" width="20" height="12"/>
+  </svg>`;
+  return `<section class="view" id="v-home">
+    <div class="home-hero">
+      <div class="eyebrow">Official launch of the</div>
+      <h1>Child Safety Campaign</h1>
+      <div class="sub">in Delhi Schools</div>
+      <svg class="flourish" viewBox="0 0 200 20" aria-hidden="true"><line x1="10" y1="10" x2="80" y2="10"/><circle cx="100" cy="10" r="3.5"/><path d="M90 4c6 0 6 12 0 12M110 4c-6 0-6 12 0 12"/><line x1="120" y1="10" x2="190" y2="10"/></svg>
+      <div class="hindi">सुरक्षित बचपन, सशक्त भविष्य</div>
+      <div class="sanskrit">बालरक्षणम् · राष्ट्रवर्धनम्</div>
+      <div class="tri-rule"></div>
+      <div class="init">An initiative of the Directorate of Education, GNCT of Delhi</div>
+    </div>
+    <div class="medallions">${meds}</div>
+    ${sky}
+  </section>`;
+}
+
+/* ---- a domain page ---- */
+function domainView(d){
+  const panels=d.sections.map((s,i)=>`
+    <details class="panel" id="${d.id}-s${i}" ${s.open?'open':''}>
+      <summary>
+        <span>${esc(s.t)}</span>
+        ${s.isNew?'<span class="badge-new">New · 06.07.2026</span>':''}
+        <span class="src">${esc(s.src)}</span>
+        <span class="cv">${svg(IC.cv)}</span>
+      </summary>
+      <div class="pb">${s.html}</div>
+    </details>`).join('');
+
+  const dd = d.dos ? `
+    <details class="panel" id="${d.id}-dd" open>
+      <summary><span>Do’s and Don’ts</span><span class="cv">${svg(IC.cv)}</span></summary>
+      <div class="pb"><div class="dd">
+        <div class="col do"><h4>Do</h4><ul>${d.dos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="col dont"><h4>Don’t</h4><ul>${d.donts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div></div>
+    </details>` : '';
+
+  const faq = d.faqs ? `
+    <details class="panel" id="${d.id}-faq">
+      <summary><span>Frequently asked questions</span><span class="cv">${svg(IC.cv)}</span></summary>
+      <div class="pb">${d.faqs.map(f=>`<div class="faq"><button><span class="q">Q</span><span>${esc(f.q)}</span></button><div class="a">${f.a}</div></div>`).join('')}</div>
+    </details>` : '';
+
+  const rel = `<h3 style="margin-top:22px">Related domains</h3><div class="rel no-print">${d.related.map(r=>`<button data-go="${r}">${esc(TITLE[r]||r)} →</button>`).join('')}</div>`;
+
+  return `<section class="view" id="v-${d.id}">
+    <div class="page-shell">
+      <div class="breadcrumb"><button data-go="home">Home</button><span aria-hidden="true">›</span><span>${esc(d.title)}</span></div>
+      <div class="layout">
+        <aside class="rail no-print">
+          <div class="lbl">On this page</div>
+          <div id="secnav"></div>
+          <div class="mini"><button data-act="expand">Expand all</button><button data-act="collapse">Collapse all</button></div>
+        </aside>
+        <div class="content">
+          <div class="page-head">
+            <div class="kick">${esc(d.kicker)}</div>
+            <h1>${esc(d.head)}</h1>
+            <p>${esc(d.lead)}</p>
+            <div class="g-rule"></div>
+          </div>
+          ${panels}${dd}${faq}${rel}
+        </div>
+        <div class="qa no-print">
+          <div class="qa-card">
+            <div class="lbl">Quick actions</div>
+            <button class="qa-btn" data-act="top">${svg(IC.top)} Jump to top</button>
+            <button class="qa-btn" data-act="print">${svg(IC.print)} Print this page</button>
+            <button class="qa-btn" data-go="resources">${svg(IC.down)} Download circulars</button>
+          </div>
+          <div class="qa-card emo">
+            <div class="lbl">Emergency numbers</div>
+            <div class="row"><span class="k">Childline</span><span class="v">1098</span></div>
+            <div class="row"><span class="k">DCPCR</span><span class="v">9311551393</span></div>
+            <div class="row"><span class="k">Emergency</span><span class="v">112</span></div>
+            <div class="row"><span class="k">Police station</span><span class="v">—</span></div>
+          </div>
+          <div class="qa-card">
+            <div class="lbl">Important contacts</div>
+            <div style="font-size:.82rem;color:var(--muted)">EVGB, Vidya Samiksha Kendra, Boulevard Road, Delhi 110054<br><a href="mailto:evgcbureau@gmail.com">evgcbureau@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+views.innerHTML = homeView() + DOMAINS.map(domainView).join('');
+
+/* ---- inject checklist ---- */
+(function(){
+  const host=document.getElementById('clHost'); if(!host) return;
+  host.innerHTML=CHECKLIST.map(g=>`
+    <div class="cl-group"><h4>${esc(g.g)}</h4>
+      ${g.items.map(it=>`
+        <div class="cl-item" data-n="${it[0]}">
+          <span class="num">${it[0]}</span>
+          <div class="txt"><div>${esc(it[1])}</div>
+            <button class="lnk no-print" data-go="${it[2]}">Read the guideline →</button>
+            <textarea placeholder="Remarks / action planned (printed with the checklist)" aria-label="Remarks for item ${it[0]}"></textarea>
+          </div>
+          <div class="tri" role="group" aria-label="Status for item ${it[0]}">
+            <button data-v="yes" aria-pressed="false">Yes</button>
+            <button data-v="no" aria-pressed="false">No</button>
+            <button data-v="na" aria-pressed="false">N/A</button>
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+})();
+
+/* =========================================================================
+   SEARCH INDEX
+   ========================================================================= */
+const INDEX=[];
+DOMAINS.forEach(d=>{
+  INDEX.push({v:d.id,id:'',t:d.title,cat:'Domain',text:d.lead+' '+d.blurb});
+  d.sections.forEach((s,i)=>INDEX.push({v:d.id,id:`${d.id}-s${i}`,t:s.t,cat:d.title,text:strip(s.html)}));
+  (d.dos||[]).forEach(x=>INDEX.push({v:d.id,id:`${d.id}-dd`,t:'Do — '+d.title,cat:'Do’s',text:x}));
+  (d.donts||[]).forEach(x=>INDEX.push({v:d.id,id:`${d.id}-dd`,t:'Don’t — '+d.title,cat:'Don’ts',text:x}));
+  (d.faqs||[]).forEach(f=>INDEX.push({v:d.id,id:`${d.id}-faq`,t:f.q,cat:'FAQ · '+d.title,text:strip(f.a)}));
+});
+CHECKLIST.forEach(g=>g.items.forEach(it=>INDEX.push({v:'guidelines',id:'',t:'Checklist item '+it[0],cat:g.g,text:it[1],n:it[0]})));
+
+/* =========================================================================
+   ROUTER
+   ========================================================================= */
+const secnavHost=()=>document.querySelector('.view.on #secnav');
+function go(v,anchor){
+  if(!TITLE[v]) v='home';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v);
+  buildSecnav(v); closeResults();
+  if(anchor){
+    const el=document.getElementById(anchor);
+    if(el){el.open=true;setTimeout(()=>{el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500);},60);return;}
+  }
+  window.scrollTo({top:0});
+}
+function buildSecnav(v){
+  const host=document.querySelector('#v-'+v+' #secnav'); if(!host) return;
+  const panels=[...document.querySelectorAll('#v-'+v+' .content > .panel')];
+  host.innerHTML=panels.map(p=>{
+    const label=p.querySelector('summary > span')?.textContent||'Section';
+    return `<a href="#${p.id}" data-panel="${p.id}">${esc(label)}</a>`;
+  }).join('');
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(g.dataset.go);return;}
+  const p=e.target.closest('#secnav a[data-panel]');
+  if(p){e.preventDefault();const d=document.getElementById(p.dataset.panel);d.open=true;d.scrollIntoView({block:'start'});
+    p.closest('#secnav').querySelectorAll('a').forEach(x=>x.classList.toggle('active',x===p));return;}
+  const f=e.target.closest('.faq button'); if(f){f.parentElement.classList.toggle('open');return;}
+  const a=e.target.closest('[data-act]');
+  if(a){const act=a.dataset.act;
+    if(act==='top')window.scrollTo({top:0,behavior:'smooth'});
+    if(act==='print')window.print();
+    if(act==='expand')document.querySelector('.view.on')?.querySelectorAll('.panel').forEach(x=>x.open=true);
+    if(act==='collapse')document.querySelector('.view.on')?.querySelectorAll('.panel').forEach(x=>x.open=false);
+  }
+});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'home'));
+go(location.hash.slice(1)||'home');
+
+/* scroll-spy for the left rail */
+let spy;
+window.addEventListener('scroll',()=>{
+  clearTimeout(spy);
+  spy=setTimeout(()=>{
+    const host=secnavHost(); if(!host) return;
+    const links=[...host.querySelectorAll('a')];
+    let cur=null;
+    links.forEach(l=>{const el=document.getElementById(l.dataset.panel);if(el&&el.getBoundingClientRect().top<160)cur=l;});
+    links.forEach(l=>l.classList.toggle('active',l===cur));
+  },80);
+},{passive:true});
+
+/* =========================================================================
+   SEARCH BEHAVIOUR
+   ========================================================================= */
+const qEl=document.getElementById('q'),rEl=document.getElementById('results');
+const snip=(text,term)=>{const i=text.toLowerCase().indexOf(term);
+  if(i<0)return esc(text.slice(0,110))+(text.length>110?'…':'');
+  const s=Math.max(0,i-42),e=Math.min(text.length,i+term.length+70);
+  return (s>0?'…':'')+esc(text.slice(s,i))+'<mark>'+esc(text.slice(i,i+term.length))+'</mark>'+esc(text.slice(i+term.length,e))+(e<text.length?'…':'');};
+function closeResults(){rEl.classList.remove('on');qEl.setAttribute('aria-expanded','false');}
+qEl.addEventListener('input',()=>{
+  const term=qEl.value.trim().toLowerCase();
+  if(term.length<2){closeResults();return;}
+  const hits=INDEX.map(r=>{const t=r.t.toLowerCase(),x=r.text.toLowerCase();let s=0;
+    if(t.includes(term))s+=10;if(x.includes(term))s+=4;if(t.startsWith(term))s+=6;return s?{...r,s}:null;})
+    .filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,12);
+  rEl.innerHTML=hits.length?hits.map(h=>`<button class="r" data-v="${h.v}" data-a="${h.id||''}" data-n="${h.n||''}">
+      <span class="rc">${esc(h.cat)}</span><span class="rt">${esc(h.t)}</span><span class="rs">${snip(h.text,term)}</span></button>`).join('')
+    :`<div class="empty">No match for “${esc(qEl.value)}”. Try <strong>CCTV</strong>, <strong>affidavit</strong>, <strong>SJPU</strong>, <strong>Master Trainer</strong> or <strong>complaint box</strong>.</div>`;
+  rEl.classList.add('on');qEl.setAttribute('aria-expanded','true');
+});
+rEl.addEventListener('click',e=>{const b=e.target.closest('.r');if(!b)return;
+  go(b.dataset.v,b.dataset.a||undefined);
+  if(b.dataset.n){const item=document.querySelector(`.cl-item[data-n="${b.dataset.n}"]`);
+    if(item){item.closest('.panel').open=true;setTimeout(()=>{item.scrollIntoView({block:'center'});item.classList.add('flash');setTimeout(()=>item.classList.remove('flash'),1500);},90);}}
+  qEl.value='';closeResults();});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchbar'))closeResults();});
+qEl.addEventListener('keydown',e=>{if(e.key==='Escape'){qEl.value='';closeResults();qEl.blur();}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==qEl&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qEl.focus();}});
+
+/* =========================================================================
+   CHECKLIST behaviour (in-memory only)
+   ========================================================================= */
+const clBar=document.getElementById('clBar'),clCount=document.getElementById('clCount');
+function refreshMeter(){const items=[...document.querySelectorAll('.cl-item')];if(!items.length)return;
+  const done=items.filter(i=>i.querySelector('.tri button[aria-pressed="true"]')).length;
+  if(clCount)clCount.textContent=`${done} of ${items.length} answered`;
+  if(clBar)clBar.style.width=(done/items.length*100)+'%';}
+document.addEventListener('click',e=>{const b=e.target.closest('.tri button');if(!b)return;
+  const row=b.closest('.cl-item');const was=b.getAttribute('aria-pressed')==='true';
+  row.querySelectorAll('.tri button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',was?'false':'true');
+  row.classList.toggle('flagged',!was&&(b.dataset.v==='no'||b.dataset.v==='na'));refreshMeter();});
+document.addEventListener('click',e=>{
+  if(e.target.id==='clReset'){document.querySelectorAll('.cl-item').forEach(r=>{r.querySelectorAll('.tri button').forEach(x=>x.setAttribute('aria-pressed','false'));r.classList.remove('flagged');r.querySelector('textarea').value='';});refreshMeter();}
+  if(e.target.id==='clPrint')window.print();});
+refreshMeter();
+
+/* =========================================================================
+   CHROME: theme, print, download, progress, back-to-top
+   ========================================================================= */
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=dark?'light':'dark';
+  themeBtn.title=dark?'Dark mode':'Light mode';
+  document.getElementById('themeIcon').innerHTML=dark?'<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>'
+    :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>';});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+document.getElementById('dlBtn').addEventListener('click',()=>go('resources'));
+
+const topBtn=document.getElementById('top'),bar=document.getElementById('progress');
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=h>0?(window.scrollY/h*100)+'%':'0';topBtn.classList.toggle('on',window.scrollY>500);},{passive:true});
+
+/* medallion ripple */
+document.addEventListener('click',e=>{const m=e.target.closest('.med');if(!m)return;
+  const r=document.createElement('span');r.className='ripple';const rect=m.getBoundingClientRect();
+  const s=Math.max(rect.width,rect.height);r.style.width=r.style.height=s+'px';
+  r.style.left=(e.clientX-rect.left-s/2)+'px';r.style.top=(e.clientY-rect.top-s/2)+'px';
+  m.appendChild(r);setTimeout(()=>r.remove(),600);});
+</script>
+</body>
+</html>
